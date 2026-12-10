@@ -12,6 +12,7 @@ use Database\Seeders\EquipmentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -40,6 +41,8 @@ class AdminBackendTest extends TestCase
 
     public function test_admin_uses_a_manual_session_login_and_protects_the_dashboard(): void
     {
+        $this->assertTrue(Schema::hasTable('sessions'));
+
         $this->get(route('admin.login'))
             ->assertOk()
             ->assertSee('Ivan Hilmi Hersony')

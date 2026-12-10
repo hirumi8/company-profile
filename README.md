@@ -78,6 +78,18 @@ npm run build
 
 The project uses SQLite and includes sample records for local development. Run `php artisan migrate --seed` to prepare the database. A SQL export for the assignment is available at [`database/companyprofile.sql`](database/companyprofile.sql). Administrator accounts are created separately with `php artisan admin:create`.
 
+## Deploying on Wasmer
+
+The `Anybuild` configuration prepares the public upload link, runs production migrations, uses MySQL and database-backed sessions, and stores uploaded images in a persistent Wasmer volume. Before the first deployment:
+
+1. Add a managed **MySQL** database to the Wasmer application. Review Wasmer's current plan and database pricing before provisioning it.
+2. Set `APP_KEY` in Wasmer's Environment Variables. Generate a key locally with `php artisan key:generate --show`; copy the value directly into Wasmer and never commit it.
+3. Keep the database connection variables provided by Wasmer (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD`). The application maps `DB_NAME` to Laravel's database name setting.
+4. Deploy the `main` branch. The migration runs automatically; it does not seed demo content or create an admin account.
+5. Once, using Wasmer SSH, run `php artisan db:seed --force` to add the initial public content, then run `php artisan admin:create` to create your production administrator.
+
+The upload volume is named `company-profile-uploads`. Do not rename or remove it unless you intend to discard its stored images. See the [Wasmer database guide](https://docs.wasmer.io/edge/learn/databases) and [volume guide](https://docs.wasmer.io/edge/learn/volumes).
+
 ## Contributing
 
 This repository is maintained as a web engineering course project. Changes should preserve the existing public pages and pass the project test suite.
