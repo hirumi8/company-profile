@@ -80,7 +80,7 @@ The project uses SQLite and includes sample records for local development. Run `
 
 ## Deploying on Wasmer
 
-The `Anybuild` configuration prepares the public upload link, runs production migrations, uses MySQL and database-backed sessions, and stores uploaded images in a persistent Wasmer volume. Before the first deployment:
+The `Anybuild` configuration prepares the public upload link, runs production migrations, and uses MySQL with database-backed sessions. Before the first deployment:
 
 1. Add a managed **MySQL** database to the Wasmer application. Review Wasmer's current plan and database pricing before provisioning it.
 2. Set `APP_KEY` in Wasmer's Environment Variables. Generate a key locally with `php artisan key:generate --show`; copy the value directly into Wasmer and never commit it.
@@ -88,7 +88,7 @@ The `Anybuild` configuration prepares the public upload link, runs production mi
 4. Deploy the `main` branch. The migration runs automatically; it does not seed demo content or create an admin account.
 5. Once, using Wasmer SSH, run `php artisan db:seed --force` to add the initial public content, then run `php artisan admin:create` to create your production administrator.
 
-The upload volume is named `company-profile-uploads`. Do not rename or remove it unless you intend to discard its stored images. See the [Wasmer database guide](https://docs.wasmer.io/edge/learn/databases) and [volume guide](https://docs.wasmer.io/edge/learn/volumes).
+Uploaded images are not configured on a persistent volume yet, so verify Wasmer's filesystem persistence before relying on uploaded files across redeploys. See the [Wasmer database guide](https://docs.wasmer.io/edge/learn/databases) and [volume guide](https://docs.wasmer.io/edge/learn/volumes).
 
 ## Contributing
 
